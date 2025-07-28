@@ -6,8 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		25981ACC2E37342800F9DB7B /* TodoEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25981ACA2E37342800F9DB7B /* TodoEntity+CoreDataClass.swift */; };
+		25981ACD2E37342800F9DB7B /* TodoEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25981ACB2E37342800F9DB7B /* TodoEntity+CoreDataProperties.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		25981AA52E370A3E00F9DB7B /* mvvm-course.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "mvvm-course.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		25981ACA2E37342800F9DB7B /* TodoEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TodoEntity+CoreDataClass.swift"; path = "mvvm-course/Models/TodoEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
+		25981ACB2E37342800F9DB7B /* TodoEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TodoEntity+CoreDataProperties.swift"; path = "mvvm-course/Models/TodoEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +39,8 @@
 		25981A9C2E370A3E00F9DB7B = {
 			isa = PBXGroup;
 			children = (
+				25981ACA2E37342800F9DB7B /* TodoEntity+CoreDataClass.swift */,
+				25981ACB2E37342800F9DB7B /* TodoEntity+CoreDataProperties.swift */,
 				25981AA72E370A3E00F9DB7B /* mvvm-course */,
 				25981AA62E370A3E00F9DB7B /* Products */,
 			);
@@ -119,6 +128,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				25981ACC2E37342800F9DB7B /* TodoEntity+CoreDataClass.swift in Sources */,
+				25981ACD2E37342800F9DB7B /* TodoEntity+CoreDataProperties.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
