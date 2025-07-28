@@ -1,0 +1,84 @@
+//
+//  ToDoViewModel.swift
+//  mvvm-course
+//
+//  Created by Mario Abraham Ochoa Tovar on 28/07/25.
+//
+
+
+import Foundation
+import CoreData
+import Combine // Para datos reactivos
+
+public final class ToDoViewModel: ObservableObject {
+    @Published private(set) var todos: [TodoEntity] = [] // Published hara que cualquier cambio realizado actualize a las vistas conectadas
+    var cancellables = Set<AnyCancellable>()
+    private var storeContainer: NSPersistentContainer {
+        return TodoPersistenceManager.shared.container
+    }
+    init() {
+        fetchToDos()
+    }
+    
+    private func fetchToDos() {
+        do {
+            let request: NSFetchRequest<TodoEntity> = TodoEntity.fetchRequest()
+            let sortDescriptor = NSSortDescriptor(key: "date", ascending: true)
+            request.sortDescriptors = [sortDescriptor]
+            request.returnsObjectsAsFaults = false
+            todos = try storeContainer.viewContext.fetch(request)
+        } catch {
+            print("Error al recuperar Todos: ")
+        }
+    }
+    
+    private func saveData() {
+        do {
+            try storeContainer.viewContext.save()
+            fetchToDos()
+        } catch {
+            print("Error guardando datos")
+        }
+    }
+    
+    private func getToDoIndex(_ todo: TodoEntity)-> Int? {
+        guard
+            let index = todos.firstIndex(where: {$0.id == todo.id})
+        else {return nil}
+        
+        return index
+    }
+    
+    public func validateInput(ofText text : String) -> Bool {
+        guard
+            text.trimmingCharacters(in: .whitespaces).count > 2
+        else {
+            return false
+        }
+        return true
+    }
+    
+    public func addToDo() {
+        
+    }
+    
+    public func updateTodo() {
+        
+    }
+    
+    public func updateToDoStatus(){
+        
+    }
+    
+    public func deleteToDo(){
+        
+    }
+    
+    public func archiveToDo(){
+        
+    }
+    
+    public func unArchiveToDo(){
+        
+    }
+}
