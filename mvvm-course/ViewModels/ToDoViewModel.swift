@@ -37,7 +37,7 @@ public final class ToDoViewModel: ObservableObject {
             try storeContainer.viewContext.save()
             fetchToDos()
         } catch {
-            print("Error guardando datos")
+            print("Error guardando datos \(error)")
         }
     }
     
@@ -49,21 +49,36 @@ public final class ToDoViewModel: ObservableObject {
         return index
     }
     
-    public func validateInput(ofText text : String) -> Bool {
+    public func validateInput(ofText text: String) -> Bool {
         guard
             text.trimmingCharacters(in: .whitespaces).count > 2
         else {
             return false
         }
+        
         return true
     }
     
-    public func addToDo() {
-        
+    public func addToDo(withTitle title: String, note: String, date: Date) {
+        let newTodo = TodoEntity(context: storeContainer.viewContext) // Apunta al almacenamiento local
+        newTodo.id = UUID().uuidString
+        newTodo.title = title
+        newTodo.note = note
+        newTodo.date = date
+        newTodo.isComplete = false
+        newTodo.isArchive = false
+        saveData()
     }
     
-    public func updateTodo() {
+    public func updateTodo(_ todo: TodoEntity, withNewTitle title: String, note: String, date: Date) {
+        guard
+            let index = getToDoIndex(todo)
+        else { return }
+        todos[index].title = title
+        todos[index].note = note
+        todos[index].date = date
         
+        saveData()
     }
     
     public func updateToDoStatus(){

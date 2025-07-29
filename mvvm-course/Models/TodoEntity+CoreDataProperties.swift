@@ -18,10 +18,10 @@ extension TodoEntity {
 
     @NSManaged public var isArchive: Bool
     @NSManaged public var isComplete: Bool
-    @NSManaged public var date: Date?
+    @NSManaged public var date: Date
     @NSManaged public var note: String?
-    @NSManaged public var title: String?
-    @NSManaged public var id: String?
+    @NSManaged public var title: String
+    @NSManaged public var id: String
 
 }
 

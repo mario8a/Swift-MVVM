@@ -8,6 +8,13 @@
 import SwiftUI
 
 struct ToDoList: View {
+    @EnvironmentObject var viewModel: ToDoViewModel
+    @State private var showedSheet = false
+    @State private var todoToPreview: TodoEntity?
+    
+    private var unArchivedToDos: [TodoEntity] {
+        viewModel.todos.filter{ !$0.isArchive } // $0 - indica desde la primera posicion itera
+    }
     
     let columns: [GridItem] = [
         GridItem(.flexible(), spacing: 8),
@@ -17,11 +24,33 @@ struct ToDoList: View {
     public var body: some View {
         ZStack(alignment: .center) {
             ScrollView {
-                
+                if !unArchivedToDos.isEmpty {
+                    LazyVGrid(columns: columns, spacing: 8){
+                        ForEach(unArchivedToDos){ todo in
+                            ToDoItemView(todo: todo)
+                                .onTapGesture {
+                                    todoToPreview = todo
+                                }
+                        }
+                    }
+                    .padding(.horizontal)
+                } else {
+                    
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay{
-                
+                if showedSheet {
+                    ToDoSheet(
+                        isShow: $showedSheet
+                    ) {
+                        ToDoAddView(showed: $showedSheet)
+                    }
+                    .ignoresSafeArea(.keyboard)
+                } else if todoToPreview != nil {
+                    ToDoPreviewView(todo: $todoToPreview)
+                        .transition(AnyTransition.opacity.animation(.easeIn))
+                }
             }
         }
         .navigationTitle("ToDos")
@@ -36,7 +65,7 @@ struct ToDoList: View {
                             .foregroundStyle(Color.primary)
                     }
                     Button {
-
+                        showedSheet.toggle()
                     } label: {
                         Image(systemName: "plus")
                             .font(.system(size: 20, weight: .semibold))
@@ -45,6 +74,7 @@ struct ToDoList: View {
                 }
             }
         }
+        .navigationBarHidden(showedSheet || (todoToPreview != nil))
     }
 }
 

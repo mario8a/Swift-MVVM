@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct mvvm_courseApp: App {
+    @StateObject private var viewModel: ToDoViewModel = ToDoViewModel()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(viewModel)
         }
     }
 }
