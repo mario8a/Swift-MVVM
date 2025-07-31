@@ -85,15 +85,29 @@ public final class ToDoViewModel: ObservableObject {
         
     }
     
-    public func deleteToDo(){
+    public func deleteToDo(_ todo: TodoEntity){
+        guard
+            let index = todos.firstIndex(of: todo)
+        else {return}
         
+        let todoToRemove = todos[index]
+        storeContainer.viewContext.delete(todoToRemove)
+        saveData()
     }
     
-    public func archiveToDo(){
-        
+    public func archiveToDo(_ todo: TodoEntity){
+        guard
+            let index = getToDoIndex(todo)
+        else {return}
+        todos[index].isArchive = true
+        saveData()
     }
     
-    public func unArchiveToDo(){
-        
+    public func unArchiveToDo(_ todo: TodoEntity){
+        guard
+            let index = todos.firstIndex(of: todo)
+        else {return}
+        todos[index].isArchive = false
+        saveData()
     }
 }

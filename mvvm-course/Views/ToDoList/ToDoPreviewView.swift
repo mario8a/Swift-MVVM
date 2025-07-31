@@ -65,9 +65,8 @@ struct ToDoPreviewView: View {
                         }
                         Spacer()
                         Button {
-                            
-                            
-                            
+                            viewModel.archiveToDo(safeToDo)
+                            todo = nil
                         } label: {
                             Text("Archivar")
                                 .frame(maxWidth: .infinity)
