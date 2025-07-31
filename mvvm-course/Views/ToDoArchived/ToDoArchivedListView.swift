@@ -24,7 +24,8 @@ struct ToDoArchivedListView: View {
                     .padding(.horizontal)
                 }
             } else {
-                
+                ToDoNoArchiveView()
+                    .offset(y: UIScreen.main.bounds.height * 0.35)
             }
         }
         .padding()
