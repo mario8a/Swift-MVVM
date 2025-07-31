@@ -81,8 +81,14 @@ public final class ToDoViewModel: ObservableObject {
         saveData()
     }
     
-    public func updateToDoStatus(){
+    public func updateToDoStatus(_ todo: TodoEntity){
+        guard
+            let index = getToDoIndex(todo)
+        else {return}
         
+        todos[index].isComplete.toggle()
+        
+        saveData()
     }
     
     public func deleteToDo(_ todo: TodoEntity){
